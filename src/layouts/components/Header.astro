@@ -35,6 +35,11 @@ const resources = [
         src="/Logo/transparent-logo.svg"
         alt="Jetstream Hospitality Solutions"
       />
+      <img
+        class="logo-scrolled"
+        src="/Logo/logo-black.svg"
+        alt="Jetstream Hospitality Solutions"
+      />
     </a>
 
     <!-- Desktop Navigation -->
@@ -121,11 +126,23 @@ const resources = [
 
 <style>
   .site-header {
-    position: absolute;
-    top: 0;
+    --header-nav-color: #fff;
+    position: fixed;
+    inset: 0 0 auto;
     z-index: 1000;
-    width: 100%;
-    background: transparent;
+    background-color: transparent;
+    transition: background-color .25s ease;
+  }
+
+  .site-header.is-scrolled {
+    --header-nav-color: var(--heading-color);
+    background-color: rgb(255 255 255 / 90%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      transition: none;
+    }
   }
 
   .header-container {
@@ -148,6 +165,15 @@ const resources = [
     object-fit: contain;
   }
 
+  .logo .logo-scrolled,
+  .site-header.is-scrolled .logo img:not(.logo-scrolled) {
+    display: none;
+  }
+
+  .site-header.is-scrolled .logo-scrolled {
+    display: block;
+  }
+
   .desktop-nav {
     display: flex;
     align-items: center;
@@ -162,7 +188,7 @@ const resources = [
   .nav-link {
     border: 0;
     background: transparent;
-    color: #fff;
+    color: var(--header-nav-color);
     font-family: var(--font-primary);
     font-size: 14px;
     font-weight: 700;
@@ -296,7 +322,8 @@ const resources = [
       align-items: center;
       gap: 6px;
       background: transparent;
-      border: 1px solid rgb(255 255 255 / 55%);
+      color: var(--header-nav-color);
+      border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
       border-radius: 5px;
       cursor: pointer;
     }
@@ -304,7 +331,7 @@ const resources = [
     .mobile-toggle span {
       width: 21px;
       height: 2px;
-      background: #fff;
+      background: currentColor;
       transition: .25s ease;
     }
 
@@ -399,6 +426,14 @@ const resources = [
   const header = document.querySelector('.site-header');
 
   if (header) {
+    const updateScrollState = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 0);
+    };
+
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('pageshow', updateScrollState);
+
     const toggle = header.querySelector('.mobile-toggle');
     const mobileNav = header.querySelector('.mobile-nav');
     const dropdowns = header.querySelectorAll('.nav-dropdown');
