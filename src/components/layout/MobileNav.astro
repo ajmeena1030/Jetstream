@@ -1,0 +1,46 @@
+---
+import { navigation } from "../../data/nav";
+---
+<nav id="mobile-navigation" aria-label="Mobile navigation" class="absolute left-0 right-0 top-full max-h-[calc(100dvh-75px)] overflow-y-auto bg-white px-5 pb-7 pt-3 text-brand-heading shadow-xl lg:hidden" data-mobile-nav hidden>
+  {[
+    { title: "Solutions", items: navigation.solutions },
+    { title: "Features", items: navigation.features },
+    { title: "Resources", items: navigation.resources },
+  ].map((group) => (
+    <div class="border-b border-black/10">
+      <button type="button" class="flex w-full items-center justify-between py-4 text-left text-sm font-bold uppercase tracking-wide" aria-expanded="false" data-mobile-accordion>
+        {group.title}<span aria-hidden="true" class="ml-3 transition-transform">⌄</span>
+      </button>
+      <div class="grid gap-1 pb-3 pl-3" data-mobile-submenu hidden>
+        {group.items.map((item) => <a href={item.href} class="py-2 text-sm text-brand-body hover:text-brand-pink">{item.label}</a>)}
+      </div>
+    </div>
+  ))}
+  {navigation.company.map((item) => <a href={item.href} class="block border-b border-black/10 py-4 text-sm font-bold uppercase">{item.label}</a>)}
+  <button type="button" data-open-form class="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-gradient px-6 py-3 text-sm font-bold text-white">Book a Demo</button>
+</nav>
+<script>
+  const mobileNav = document.querySelector<HTMLElement>("[data-mobile-nav]");
+  const mobileToggle = document.querySelector<HTMLButtonElement>("[data-mobile-toggle]");
+  mobileToggle?.addEventListener("click", () => {
+    if (!mobileNav) return;
+    const open = mobileNav.hidden;
+    mobileNav.hidden = !open;
+    mobileToggle.setAttribute("aria-expanded", String(open));
+    mobileToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  mobileNav?.querySelectorAll<HTMLButtonElement>("[data-mobile-accordion]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const submenu = button.nextElementSibling as HTMLElement | null;
+      if (!submenu) return;
+      const open = submenu.hidden;
+      submenu.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      button.querySelector("span")?.classList.toggle("rotate-180", open);
+    });
+  });
+  mobileNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    if (mobileNav) mobileNav.hidden = true;
+    mobileToggle?.setAttribute("aria-expanded", "false");
+  }));
+</script>
