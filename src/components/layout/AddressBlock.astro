@@ -1,0 +1,14 @@
+---
+interface Props {
+  name: string;
+  address: string;
+  phone: string;
+  phoneHref: string;
+}
+const { name, address, phone, phoneHref } = Astro.props;
+---
+<section class="border-b border-white/15 pb-6 last:border-0 last:pb-0" aria-label={name}>
+  <h3 class="mb-2 text-base font-bold text-white">{name}</h3>
+  <address class="not-italic text-sm leading-6 text-white/75">{address}</address>
+  <a href={`tel:${phoneHref}`} class="mt-1 inline-block text-sm text-white/75 transition-colors hover:text-white">{phone}</a>
+</section>
