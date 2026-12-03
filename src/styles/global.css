@@ -107,3 +107,16 @@ button {
     padding-right: 15px;
   }
 }
+
+/* Consistent pill-shaped buttons across the website */
+button,
+.primary-button,
+.secondary-button,
+.demo-btn,
+.btn,
+a.btn,
+input[type="submit"],
+input[type="button"],
+input[type="reset"] {
+  border-radius: 50px !important;
+}
