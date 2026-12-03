@@ -2,9 +2,214 @@
 import Layout from '../layouts/layout.astro';
 ---
 
-<Layout title="Jetstream Hospitality Solutions">
-  <main class="container" style="padding: 60px 15px;">
-    <h1>Jetstream Hospitality Solutions</h1>
-    <p>Our new website development starts here.</p>
+<Layout title="Jetstream | Expanding Revenue Streams for Hotels and Resorts">
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <h1 id="hero-title">
+          Expanding Revenue Streams for
+          <span>Hotel and Resorts</span>
+          through Vacation Rental Channel distribution
+        </h1>
+
+        <div class="hero__channels" aria-label="Supported vacation rental channels">
+          <span class="channel channel--airbnb" aria-label="Airbnb">
+            <svg viewBox="0 0 32 36" role="img" aria-hidden="true">
+              <path d="M16 3.2c-2.3 0-4 2.1-5.2 4.5L2.8 24.1c-2.1 4.1.5 8.6 5.1 8.6 3.1 0 5.6-2 8.1-5.3 2.5 3.3 5 5.3 8.1 5.3 4.6 0 7.2-4.5 5.1-8.6L21.2 7.7C20 5.3 18.3 3.2 16 3.2Zm0 4.2c.8 0 1.7 1.3 2.5 2.9l7.4 14.4c1.1 2.1.1 4.2-1.8 4.2-1.8 0-4-2.2-6.1-5.1l-2-2.8-2 2.8c-2.1 2.9-4.3 5.1-6.1 5.1-1.9 0-2.9-2.1-1.8-4.2l7.4-14.4c.8-1.6 1.7-2.9 2.5-2.9Z" fill="currentColor"/>
+            </svg>
+            <strong>airbnb</strong>
+          </span>
+          <span class="channel-divider" aria-hidden="true"></span>
+          <span class="channel channel--vrbo">Vrbo</span>
+        </div>
+
+        <p class="hero__description">
+          Enterprise-grade OTA distribution,<br />
+          AND a fully managed guest experience.
+        </p>
+
+        <a class="hero__cta" href="#contact">Book a Discovery Call</a>
+      </div>
+      <a class="hero__scroll" href="#main-content">
+        <span>Scroll To View</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+    <div id="main-content"></div>
   </main>
 </Layout>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 861px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    background-image: url('https://images.unsplash.com/photo-1688949078626-a358f500e063?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400');
+    background-size: cover;
+    background-position: center 48%;
+    text-align: center;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(0 17 31 / 62%), rgb(0 19 35 / 48%) 48%, rgb(0 15 30 / 62%)),
+      linear-gradient(0deg, rgb(0 13 27 / 38%), transparent 60%);
+  }
+
+  .hero__content {
+    width: min(100% - 40px, 1120px);
+    margin: 54px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero h1 {
+    max-width: 1080px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(32px, 3.1vw, 43px);
+    font-weight: 500;
+    line-height: 1.24;
+    letter-spacing: -.7px;
+    text-wrap: balance;
+  }
+
+  .hero h1 span {
+    color: #ed5b78;
+  }
+
+  .hero__channels {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+    color: #fff;
+  }
+
+  .channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .channel--airbnb {
+    font-size: 27px;
+    letter-spacing: -.8px;
+  }
+
+  .channel--airbnb svg {
+    width: 34px;
+    height: 38px;
+  }
+
+  .channel--vrbo {
+    font-family: Georgia, serif;
+    font-size: 39px;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -2px;
+  }
+
+  .channel-divider {
+    width: 1px;
+    height: 35px;
+    background: rgb(255 255 255 / 80%);
+  }
+
+  .hero__description {
+    margin: 20px 0 34px;
+    color: #fff;
+    font-size: clamp(18px, 1.55vw, 22px);
+    line-height: 1.25;
+    font-weight: 500;
+  }
+
+  .hero__cta {
+    display: inline-flex;
+    min-height: 43px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 25px;
+    border-radius: 50px;
+    color: #fff;
+    background: linear-gradient(100deg, #087fc0 0%, #e55d72 100%);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .hero__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+  }
+
+  .hero__scroll {
+    position: absolute;
+    bottom: 88px;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .hero__scroll-line {
+    width: 1px;
+    height: 22px;
+    background: rgb(255 255 255 / 65%);
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      min-height: 760px;
+      background-position: 48% center;
+    }
+
+    .hero__content {
+      margin-top: 64px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 8vw, 38px);
+      line-height: 1.2;
+      letter-spacing: -.4px;
+    }
+
+    .hero__channels {
+      margin-top: 25px;
+      gap: 14px;
+    }
+
+    .channel--airbnb { font-size: 23px; }
+    .channel--airbnb svg { width: 29px; height: 33px; }
+    .channel--vrbo { font-size: 34px; }
+
+    .hero__description {
+      margin: 18px 0 28px;
+      font-size: 18px;
+    }
+
+    .hero__scroll {
+      bottom: 35px;
+    }
+  }
+</style>
