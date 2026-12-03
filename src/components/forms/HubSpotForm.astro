@@ -19,7 +19,6 @@ const { portalId = "", formId = "", target = "#hubspot-form" } = Astro.props;
       const hs = (window as Window & { hbspt?: { forms?: { create: (options: Record<string, string>) => void } } }).hbspt;
       if (!hs?.forms?.create) return false;
       hs.forms.create({
-        region: "na1",
         portalId,
         formId,
         target: `#${target.id}`,
