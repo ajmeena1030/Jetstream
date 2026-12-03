@@ -1,0 +1,42 @@
+---
+interface Props {
+  portalId?: string;
+  formId?: string;
+  target?: string;
+}
+const { portalId = "", formId = "", target = "#hubspot-form" } = Astro.props;
+---
+<div id={target.replace(/^#/, "")} data-hubspot-form data-portal-id={portalId} data-form-id={formId}></div>
+<script>
+  const formTargets = document.querySelectorAll<HTMLElement>("[data-hubspot-form]");
+  formTargets.forEach((target) => {
+    const portalId = target.dataset.portalId;
+    const formId = target.dataset.formId;
+    if (!portalId || !formId || target.dataset.initialized === "true") return;
+    target.dataset.initialized = "true";
+
+    const renderForm = () => {
+      const hs = (window as Window & { hbspt?: { forms?: { create: (options: Record<string, string>) => void } } }).hbspt;
+      if (!hs?.forms?.create) return false;
+      hs.forms.create({
+        region: "na1",
+        portalId,
+        formId,
+        target: `#${target.id}`,
+      });
+      return true;
+    };
+
+    if (renderForm()) return;
+    const scriptId = "hubspot-forms-v2";
+    let script = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement("script");
+      script.id = scriptId;
+      script.src = "https://js.hsforms.net/forms/embed/v2.js";
+      script.async = true;
+      document.head.appendChild(script);
+    }
+    script.addEventListener("load", renderForm, { once: true });
+  });
+</script>
