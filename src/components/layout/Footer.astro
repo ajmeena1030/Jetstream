@@ -1,0 +1,37 @@
+---
+import { navigation, socialLinks } from "../../data/nav";
+import AddressBlock from "./AddressBlock.astro";
+const offices = [
+  { name: "North America", address: "319 W. Hastings St. - Suite 400, Vancouver, BC V6B 1H6", phone: "1.877.208.9001", phoneHref: "+18772089001" },
+  { name: "Europe", address: "Arch. Makarios Avenue no. 214, Ideal Building, 2nd floor/Office 201A, Limassol 3030, Cyprus", phone: "1.877.208.9001", phoneHref: "+18772089001" },
+  { name: "United Kingdom", address: "91-97 Saltergate, Chesterfield, Derbyshire, England, S40 1LA", phone: "+44 203 621 3944", phoneHref: "+442036213944" },
+  { name: "Europe – Mallorca", address: "C/ Isaac Newton S/N Edificio Disset 1a planta, local B2 07121 ParcBit. Palma de Mallorca", phone: "+34 871 551 791", phoneHref: "+34871551791" },
+];
+---
+<footer id="site-footer" class="bg-brand-footer text-white">
+  <div class="mx-auto grid w-full max-w-[1410px] grid-cols-1 gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-10 lg:py-20">
+    <div class="flex flex-col items-start">
+      <a href="/" aria-label="Jetstream home" class="inline-flex"><img src="/Logo/transparent-logo.svg" alt="Jetstream Hospitality Solutions" width="174" height="48" class="h-auto w-[174px] max-w-full" loading="lazy" /></a>
+      <nav class="mt-8 flex flex-wrap items-center gap-3" aria-label="Social media">
+        {socialLinks.map((social) => <a href={social.href} aria-label={social.label} target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 text-xs font-bold text-white transition-colors hover:border-brand-pink hover:bg-brand-pink">{social.label === "LinkedIn" ? "in" : social.label === "Instagram" ? "ig" : social.label}</a>)}
+      </nav>
+      <div class="mt-10 w-full">
+        <h2 class="mb-5 text-lg font-bold tracking-wide text-white">Solutions</h2>
+        <ul class="grid gap-3">{navigation.solutions.filter((item) => item.href !== "/solutions").map((item) => <li><a href={item.href} class="text-sm leading-6 text-white/75 transition-colors hover:text-white">{item.label}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 xl:grid-cols-[0.8fr_1.2fr] xl:gap-12">
+      <div>
+        <h2 class="mb-5 text-lg font-bold tracking-wide text-white">Useful Links</h2>
+        <ul class="grid gap-3">
+          {[...navigation.company, ...navigation.resources, ...navigation.legal].map((item) => <li><a href={item.href} class="text-sm leading-6 text-white/75 transition-colors hover:text-white">{item.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 xl:grid-cols-1">
+        {offices.map((office) => <AddressBlock {...office} />)}
+        <a href="mailto:sales@jetstreamtech.io" class="text-sm font-semibold text-white transition-colors hover:text-brand-pink">sales@jetstreamtech.io</a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10 bg-white/5"><div class="mx-auto flex w-full max-w-[1410px] items-center justify-center px-5 py-5 text-center sm:px-8"><p class="m-0 text-xs text-white/70">©Copyright 2026 - Jetstream Hospitality Solutions</p></div></div>
+</footer>
