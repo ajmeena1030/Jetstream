@@ -32,7 +32,7 @@ const resources = [
     <!-- Logo -->
     <a href="/" class="logo">
       <img
-        src="/Logo/logo-black.svg"
+        src="/Logo/transparent-logo.svg"
         alt="Jetstream Hospitality Solutions"
       />
     </a>
@@ -121,7 +121,7 @@ const resources = [
 
 <style>
   .site-header {
-    position: sticky;
+    position: absolute;
     top: 0;
     z-index: 1000;
     width: 100%;
@@ -165,7 +165,7 @@ const resources = [
   .nav-link {
     border: 0;
     background: transparent;
-    color: var(--heading-color);
+    color: #fff;
     font-family: var(--font-primary);
     font-size: 14px;
     font-weight: 700;
@@ -299,7 +299,7 @@ const resources = [
       align-items: center;
       gap: 6px;
       background: transparent;
-      border: 1px solid #ddd;
+      border: 1px solid rgb(255 255 255 / 55%);
       border-radius: 5px;
       cursor: pointer;
     }
@@ -307,7 +307,7 @@ const resources = [
     .mobile-toggle span {
       width: 21px;
       height: 2px;
-      background: var(--heading-color);
+      background: #fff;
       transition: .25s ease;
     }
 
