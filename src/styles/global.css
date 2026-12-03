@@ -1,18 +1,14 @@
 @import "tailwindcss";
 
-/* Jetstream Design System */
+@theme static {
+  --color-primary: #007AC1;
+  --color-secondary: #E55D72;
+  --color-heading: #353030;
+  --color-body: #5D5D5D;
+  --color-footer: #39324B;
+}
+
 :root {
-  --primary-blue: #007AC1;
-  --secondary-pink: #E55D72;
-  --heading-color: #353030;
-  --body-color: #5D5D5D;
-  --footer-bg: #39324b;
-  --copyright-bg: rgb(255 255 255 / 5%);
-  --button-gradient: linear-gradient(
-    90deg,
-    rgba(0,122,193,1) 0%,
-    rgba(229,93,114,1) 100%
-  );
   --font-primary: 'Quicksand', sans-serif;
   --container-width: 1410px;
 }
@@ -31,13 +27,13 @@ body {
   font-family: var(--font-primary);
   font-size: 18px;
   font-weight: 400;
-  color: var(--body-color);
+  color: var(--color-body);
   background: #fff;
   line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: var(--heading-color);
+  color: var(--color-heading);
   font-family: var(--font-primary);
   margin-top: 0;
 }
@@ -50,7 +46,7 @@ h5 { font-size: 20px; font-weight: 500; }
 h6 { font-size: 18px; font-weight: 500; }
 
 p, li {
-  color: var(--body-color);
+  color: var(--color-body);
 }
 
 a {
@@ -70,25 +66,6 @@ button {
   padding-right: 15px;
   margin-left: auto;
   margin-right: auto;
-}
-
-.primary-button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 13px 25px;
-  border: 0;
-  border-radius: 6px;
-  color: #fff;
-  background: var(--button-gradient);
-  font-size: 18px;
-  font-weight: 600;
-  transition: opacity .3s ease, transform .3s ease;
-}
-
-.primary-button:hover {
-  opacity: .9;
-  transform: translateY(-2px);
 }
 
 @media (max-width: 991px) {
