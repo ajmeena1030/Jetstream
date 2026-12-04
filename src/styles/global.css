@@ -1,12 +1,21 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #007ac1;
+  --color-secondary: #e55d72;
+  --color-heading: #353030;
+  --color-body: #5d5d5d;
+  --color-footer: #39324b;
+  --color-white: #ffffff;
+}
+
 /* Jetstream Design System */
 :root {
-  --primary-blue: #007AC1;
-  --secondary-pink: #E55D72;
+  --primary-blue: var(--color-primary);
+  --secondary-pink: var(--color-secondary);
   --heading-color: #353030;
   --body-color: #5D5D5D;
-  --footer-bg: #39324b;
+  --footer-bg: var(--color-footer);
   --copyright-bg: rgb(255 255 255 / 5%);
   --button-gradient: linear-gradient(
     90deg,
