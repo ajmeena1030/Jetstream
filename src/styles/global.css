@@ -7,6 +7,7 @@
   --color-body: #5d5d5d;
   --color-footer: #39324b;
   --color-white: #ffffff;
+  --font-primary: 'Quicksand', sans-serif;
 }
 
 /* Jetstream Design System */
@@ -39,29 +40,25 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: var(--font-primary);
-  font-size: 18px;
-  font-weight: 400;
+  @apply font-primary text-lg font-normal;
   color: var(--body-color);
   background: #fff;
-  line-height: 1.6;
+  @apply leading-[1.6];
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: var(--heading-color);
-  font-family: var(--font-primary);
-  margin-top: 0;
+  @apply font-primary text-heading mt-0;
 }
 
-h1 { font-size: 46px; font-weight: 500; }
-h2 { font-size: 36px; font-weight: 600; }
-h3 { font-size: 28px; font-weight: 600; }
-h4 { font-size: 24px; font-weight: 600; }
-h5 { font-size: 20px; font-weight: 500; }
-h6 { font-size: 18px; font-weight: 500; }
+h1 { @apply text-[46px] font-medium; }
+h2 { @apply text-4xl font-semibold; }
+h3 { @apply text-[28px] font-semibold; }
+h4 { @apply text-2xl font-semibold; }
+h5 { @apply text-xl font-medium; }
+h6 { @apply text-lg font-medium; }
 
 p, li {
-  color: var(--body-color);
+  @apply text-body;
 }
 
 a {
@@ -92,8 +89,7 @@ button {
   border-radius: 6px;
   color: #fff;
   background: var(--button-gradient);
-  font-size: 18px;
-  font-weight: 600;
+  @apply text-lg font-semibold;
   transition: opacity .3s ease, transform .3s ease;
 }
 
@@ -103,16 +99,16 @@ button {
 }
 
 @media (max-width: 991px) {
-  body { font-size: 16px; }
-  h1 { font-size: 38px; }
-  h2 { font-size: 32px; }
-  h3 { font-size: 24px; }
-  h4 { font-size: 22px; }
+  body { @apply text-base; }
+  h1 { @apply text-[38px]; }
+  h2 { @apply text-[32px]; }
+  h3 { @apply text-2xl; }
+  h4 { @apply text-[22px]; }
 }
 
 @media (max-width: 767px) {
-  h1 { font-size: 34px; }
-  h2 { font-size: 28px; }
+  h1 { @apply text-[34px]; }
+  h2 { @apply text-[28px]; }
   .container {
     padding-left: 15px;
     padding-right: 15px;
